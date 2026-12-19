@@ -33,7 +33,25 @@ To develop a C program using the static storage class in a function with a param
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+void display(float n)
+{
+    static float value = 100.0;
+    value += n;
+    printf("%.2f  ", value);
+}
+
+int main()
+{
+    for (int i = 1; i <= 5; i++)
+        display(i + 0.25);
+
+    return 0;
+}
 # Output:
+<img width="475" height="132" alt="Screenshot 2026-12-19 181639" src="https://github.com/user-attachments/assets/b0a30654-3443-44b8-b325-7dfbdfe2e54f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -41,8 +59,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
 # IAPR-6- Module 6 - FoC
 # Ex.No:27
-  Implement a C program to perform arithmetic operations (addition, subtraction, multiplication, division) on two integers using function pointers. The user should input two numbers and select the desired operation from a menu.
-# Date : 
+ 
 # Aim:
   To implement a C program that uses function pointers to perform arithmetic operations (add, subtract, multiply, divide) on two integers based on user choice.
 # Algorithm:
@@ -79,7 +96,32 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int divi(int a, int b) { return a / b; }
+
+int main()
+{
+    int a, b, choice;
+    int (*operation)(int, int);
+
+    scanf("%d %d %d", &a, &b, &choice);
+
+    if (choice == 1) operation = add;
+    else if (choice == 2) operation = sub;
+    else if (choice == 3) operation = mul;
+    else operation = divi;
+
+    printf("%d", operation(a, b));
+    return 0;
+}
 # Output:
+<img width="535" height="61" alt="image" src="https://github.com/user-attachments/assets/125fa222-7db6-4d3e-902a-7670b953fd93" />
+<img width="507" height="82" alt="image" src="https://github.com/user-attachments/assets/a9acd47a-6485-4708-9637-c2b1734415e4" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -123,7 +165,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+struct Employee {
+    int number;
+    char name[50];
+    float salary;
+};
+
+int main()
+{
+    struct Employee e[100];
+    int n, i;
+    float highest;
+
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+        scanf("%d %49s %f", &e[i].number, e[i].name, &e[i].salary);
+
+    highest = e[0].salary;
+    for (i = 1; i < n; i++)
+        if (e[i].salary > highest)
+            highest = e[i].salary;
+
+    for (i = 0; i < n; i++)
+        if (e[i].salary == highest)
+            printf("%d %s %.2f\n", e[i].number, e[i].name, e[i].salary);
+
+    return 0;
+}
 # Output:
+<img width="693" height="192" alt="image" src="https://github.com/user-attachments/assets/731b70f5-d421-470e-b162-b1e8d032814d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +205,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M6
 # IAPR-6- Module 6 - FoC
 # Ex.No:29
-  Create the C program to calculate the present age of a person by passing structure as a reference.
+ To create a C program that uses a structure to store the current date and birth date, and to calculate the person’s present age in years, months, and days by passing the structure as a reference.
 # Date : 
 # Aim:
   To create a C program that uses a structure to store the current date and birth date, and to calculate the person’s present age in years, months, and days by passing the structure as a reference.
@@ -166,7 +240,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9:
   Stop
 # Program:
+#include <stdio.h>
+
+struct Date {
+    int day, month, year;
+};
+
+void age(struct Date *today, struct Date *birth)
+{
+    int y = today->year - birth->year;
+    int m = today->month - birth->month;
+    int d = today->day - birth->day;
+
+    if (d < 0) { d += 30; m--; }
+    if (m < 0) { m += 12; y--; }
+
+    printf("%d years, %d months, %d days", y, m, d);
+}
+
+int main()
+{
+    struct Date today, birth;
+
+    scanf("%d %d %d", &today.day, &today.month, &today.year);
+    scanf("%d %d %d", &birth.day, &birth.month, &birth.year);
+
+    age(&today, &birth);
+    return 0;
+}
 # Output:
+<img width="578" height="132" alt="image" src="https://github.com/user-attachments/assets/f497577f-e0c2-4472-a75f-dd441167c74e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -202,7 +306,27 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+#include <stdio.h>
+
+union Data {
+    int number;
+};
+
+int main()
+{
+    union Data value;
+    union Data *ptr = &value;
+
+    ptr->number = 65;
+
+    printf("Integer: %d\n", ptr->number);
+    printf("Character: %c\n", ptr->number);
+
+    return 0;
+}
 # Output:
+<img width="631" height="217" alt="image" src="https://github.com/user-attachments/assets/98351c2d-57f7-4bf9-bf0c-643fea64bcca" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
